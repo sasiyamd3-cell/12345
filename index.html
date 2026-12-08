@@ -809,42 +809,31 @@
 @media(max-width:700px){.hero-combined{padding:48px 20px 30px!important}.quick-connect-section{padding:8px 16px 45px}.quick-connect-panel{padding:22px 17px;border-radius:19px}.quick-connect-steps{grid-template-columns:1fr}.quick-step{padding:15px}}
 
 
-/* ---------- Sakura cinematic video background ---------- */
-html,body{background:#05030d}
+
+/* Performance-tuned full-screen background video */
 .bg-video{
-  position:fixed;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:center;
-  z-index:0;pointer-events:none;
-  opacity:.34;filter:saturate(1.18) contrast(1.06);
+  position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;
+  min-width:100vw;min-height:100vh;
+  object-fit:cover!important;object-position:center center!important;
+  z-index:0!important;pointer-events:none!important;
+  opacity:.30!important;
+  filter:none!important;
+  transform:translateZ(0);
+  backface-visibility:hidden;
+  will-change:transform;
 }
 .bg-video-shade{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse at 50% 10%,rgba(70,18,112,.22),transparent 58%),
-    linear-gradient(180deg,rgba(5,3,15,.64),rgba(5,7,15,.76) 48%,rgba(3,5,13,.88));
-}
-#petals{z-index:1}
-.topbar,.overlay,.navmenu,.hero,.section,.quick-connect-section,
-footer,.modal,.chat-widget,.chat-panel{
-  position:relative;z-index:2;
-}
-.topbar{z-index:50}
-.overlay{z-index:48}
-.navmenu{z-index:49}
-.modal{z-index:100}
-@media(max-width:700px){
-  .bg-video{opacity:.27;object-position:center}
-  .bg-video-shade{background:linear-gradient(180deg,rgba(5,3,15,.72),rgba(5,7,15,.83) 55%,rgba(3,5,13,.92))}
-}
-@media(prefers-reduced-motion:reduce){
-  .bg-video{display:none}
+  position:fixed!important;inset:0!important;z-index:0!important;
+  pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(5,3,15,.62),rgba(5,7,15,.72) 50%,rgba(3,5,13,.82))!important;
 }
 
 </style>
 </head>
 <body>
-<video class="bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-  <source src="https://files.catbox.moe/q8rjok.mp4" type="video/mp4">
+<video class="bg-video" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true">
+  <source src="https://files.catbox.moe/a9wfko.mp4" type="video/mp4">
 </video>
 <div class="bg-video-shade" aria-hidden="true"></div>
 
@@ -1819,18 +1808,20 @@ footer,.modal,.chat-widget,.chat-panel{
 
 <script>
 (() => {
-  const bgVideo = document.querySelector('.bg-video');
-  if (!bgVideo) return;
-  bgVideo.muted = true;
-  const tryPlay = () => {
-    const result = bgVideo.play();
-    if (result && typeof result.catch === 'function') result.catch(() => {});
+  const video = document.querySelector('.bg-video');
+  if (!video) return;
+  video.muted = true;
+  video.playsInline = true;
+  const start = () => {
+    if (document.visibilityState !== 'visible') return;
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
   };
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, {once:true});
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && bgVideo.paused) tryPlay();
+    if (document.visibilityState === 'visible' && video.paused) start();
   });
-  window.addEventListener('pageshow', tryPlay);
-  tryPlay();
 })();
 </script>
 
