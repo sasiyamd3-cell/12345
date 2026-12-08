@@ -13,7 +13,7 @@
     --ink: #05070f;
     --ink-2: #0a1226;
     --ink-3: #111f3d;
-    --sakura: #b06bff;        /* Miyora signature purple */
+    --sakura: #b06bff;
     --sakura-deep: #7a2bff;
     --lantern: #d8a3ff;
     --lantern-soft: #e9d4ff;
@@ -33,14 +33,19 @@
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
   }
+
+  img{ -webkit-user-drag: none; user-drag: none; pointer-events: none; }
 
   svg.ic{ display:block; flex-shrink:0; }
 
-  /* ---------- Ambient miyora petals ---------- */
   #petals{ position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 
-  /* ---------- Top bar ---------- */
   .topbar{
     position: sticky;
     top: 0;
@@ -101,7 +106,6 @@
   .burger.open span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
   .burger:focus-visible{ outline: 2px solid var(--lantern); outline-offset: 2px; }
 
-  /* ---------- Nav menu ---------- */
   .navmenu{
     position: fixed;
     top: 73px;
@@ -161,7 +165,6 @@
   }
   .overlay.open{ opacity: 1; pointer-events: auto; }
 
-  /* ---------- Hero ---------- */
   .hero{
     position: relative;
     z-index: 1;
@@ -320,7 +323,6 @@
     background: rgba(255,255,255,0.02);
   }
 
-  /* ---------- Sections ---------- */
   .section{
     position: relative;
     z-index: 1;
@@ -389,7 +391,6 @@
     margin: 0;
   }
 
-  /* ---------- Live status ---------- */
   .status-card{
     position: relative;
     display: flex;
@@ -493,7 +494,6 @@
     .status-right{ width: 100%; justify-content: flex-start; }
   }
 
-  /* ---------- Owner card ---------- */
   .owner-card{
     display: flex;
     align-items: center;
@@ -561,7 +561,6 @@
   }
   .owner-links a:hover{ background: rgba(216,163,255,0.1); }
 
-  /* ---------- Comments ---------- */
   .comment-form{
     display: flex;
     flex-direction: column;
@@ -585,6 +584,8 @@
     font-family: 'Inter', sans-serif;
     font-size: 13.5px;
     outline: none;
+    -webkit-user-select: text;
+    user-select: text;
   }
   .comment-form input:focus,
   .comment-form textarea:focus{ border-color: rgba(176,107,255,0.6); }
@@ -660,6 +661,8 @@
     font-size: 12.5px;
     font-family: 'Inter', sans-serif;
     outline: none;
+    -webkit-user-select: text;
+    user-select: text;
   }
   .admin-reply-box textarea{ resize: vertical; min-height: 48px; }
   .admin-reply-box .row{ display: flex; gap: 8px; }
@@ -733,7 +736,6 @@
     .hero-crest{ animation: none !important; }
   }
 
-/* MIYORA x SAKURA combined portal */
 .hero-combined{
   display:grid!important;
   grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);
@@ -761,7 +763,7 @@
 .pair-dialog h2{font-size:19px;margin:0;color:#fdf4ff}
 .pair-close{background:#ffffff10;border:1px solid #fff2;color:#fff;border-radius:10px;width:36px;height:36px;font-size:22px;cursor:pointer}
 .pair-field{font-size:11px;color:#f1d6ff;font-weight:800;display:block;margin-bottom:9px}
-.pair-input{height:52px;width:100%;border:1px solid #ffffff25;border-radius:12px;background:#ffffff09;color:white;padding:0 14px;outline:none;font-family:monospace;font-size:15px}
+.pair-input{height:52px;width:100%;border:1px solid #ffffff25;border-radius:12px;background:#ffffff09;color:white;padding:0 14px;outline:none;font-family:monospace;font-size:15px;-webkit-user-select:text;user-select:text}
 .pair-input:focus{border-color:#d58bff;box-shadow:0 0 0 3px #b44cff22}
 .pair-hint{font-size:10px;line-height:1.7;color:#aa9bb6;margin:9px 0 17px}
 .pair-dialog .btn{width:100%;justify-content:center}
@@ -786,8 +788,6 @@
  .pair-dialog{padding:21px}
 }
 
-
-/* Clean single-column hero and quick-connect panel */
 .hero-combined{display:block!important;width:100%;max-width:1080px;min-height:0!important;margin:0 auto;padding:72px 28px 42px!important;text-align:center!important}
 .hero-combined .hero-copy{width:100%;max-width:820px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
 .hero-combined .hero-copy .kanji-big{margin:0 auto 18px}
@@ -808,9 +808,6 @@
 .quick-connect-note{text-align:center;margin:13px 0 0;font-size:11px}
 @media(max-width:700px){.hero-combined{padding:48px 20px 30px!important}.quick-connect-section{padding:8px 16px 45px}.quick-connect-panel{padding:22px 17px;border-radius:19px}.quick-connect-steps{grid-template-columns:1fr}.quick-step{padding:15px}}
 
-
-
-/* Performance-tuned full-screen background video */
 .bg-video{
   position:fixed!important;inset:0!important;
   width:100vw!important;height:100vh!important;
@@ -829,6 +826,11 @@
   background:linear-gradient(180deg,rgba(5,3,15,.62),rgba(5,7,15,.72) 50%,rgba(3,5,13,.82))!important;
 }
 
+/* Screenshot blur / security */
+body.screenshot-guard .page-protect{
+  filter: blur(18px) !important;
+  transition: filter 0.15s ease;
+}
 </style>
 </head>
 <body>
@@ -837,10 +839,9 @@
 </video>
 <div class="bg-video-shade" aria-hidden="true"></div>
 
-
 <canvas id="petals"></canvas>
 
-<!-- ===================== TOP BAR ===================== -->
+<div class="page-protect">
 <div class="topbar">
   <div class="brand-mini">
     <div class="kanji-badge" aria-hidden="true"><img src="https://raw.githubusercontent.com/NimeshMihiranga-Neno/cartoon-web/main/18d7513834fe1dcc00b6807bb6174794.jpg" alt="Miyora MD logo" /></div>
@@ -898,7 +899,6 @@
   </a>
 </nav>
 
-<!-- ===================== HERO ===================== -->
 <section class="hero hero-combined"><svg class="hero-crest" viewBox="0 0 200 200" aria-hidden="true">
     <g fill="none" stroke="url(#crestGrad)" stroke-width="1.4">
       <defs>
@@ -962,7 +962,6 @@
   </div>
 </div></section>
 
-<!-- ===================== QUICK CONNECT GUIDE ===================== -->
 <section class="quick-connect-section">
   <div class="quick-connect-panel">
     <div class="quick-connect-heading">
@@ -980,7 +979,6 @@
   </div>
 </section>
 
-<!-- ===================== ABOUT THE BOT ===================== -->
 <section class="section">
   <p class="section-eyebrow">About the bot</p>
   <h2 class="section-title">What Miyora MD does</h2>
@@ -1044,7 +1042,6 @@
   </div>
 </section>
 
-<!-- ===================== OWNER ===================== -->
 <section class="section">
   <p class="section-eyebrow">Built by</p>
   <h2 class="section-title">The person behind Miyora MD</h2>
@@ -1068,7 +1065,6 @@
   </div>
 </section>
 
-<!-- ===================== COMMENTS ===================== -->
 <section class="section" id="commentsSection">
   <p class="section-eyebrow">Community</p>
   <h2 class="section-title">Comments</h2>
@@ -1097,7 +1093,7 @@
   </span>
   Miyora MD — your number stays linked until you log out from WhatsApp.
 </footer>
-
+</div>
 
 <!-- MIYORA MD Pairing Modal -->
 <div class="pair-modal" id="miyoraPairModal" role="dialog" aria-modal="true" aria-labelledby="miyoraPairTitle">
@@ -1253,6 +1249,8 @@
     font-size: 11.5px;
     outline: none;
     resize: none;
+    -webkit-user-select: text;
+    user-select: text;
   }
   #lh-input:focus{ border-color: var(--sakura); }
   #lh-send{
@@ -1388,7 +1386,6 @@
   });
 })();
 </script>
-<!-- ============ /Live Helper Chat Widget ============ -->
 
 <script>
 (function(){
@@ -1521,10 +1518,8 @@
 })();
 </script>
 
-
 <script>
 (function(){
-  // ---------- Ambient falling petals ----------
   const canvas = document.getElementById('petals');
   const ctx = canvas.getContext('2d');
   let petals = [];
@@ -1592,7 +1587,6 @@
   }
   if(!reduceMotion) requestAnimationFrame(tick);
 
-  // ---------- Hamburger nav menu ----------
   const burgerBtn = document.getElementById('burgerBtn');
   const navMenu = document.getElementById('navMenu');
   const overlay = document.getElementById('overlay');
@@ -1619,9 +1613,6 @@
     if(e.key === 'Escape') closeMenu();
   });
 
-  // Connected-bot counter removed; quick-connect guide is shown instead.
-
-  // ---------- Comment system ----------
   const REACTION_EMOJIS = ['😂', '❤️', '👍', '✊', '👎'];
   const commentForm = document.getElementById('commentForm');
   const commentNameInput = document.getElementById('commentName');
@@ -1805,7 +1796,6 @@
 })();
 </script>
 
-
 <script>
 (() => {
   const video = document.querySelector('.bg-video');
@@ -1825,22 +1815,28 @@
 })();
 </script>
 
-<!-- ============ F12 / DevTools image reveal ============ -->
+<!-- ============ Screenshot / DevTools security + image reveal ============ -->
 <script>
 (function(){
+  'use strict';
+
   var devtoolsImgShown = false;
 
-  function showDevtoolsImage(){
+  function showSecurityImage(){
     if(devtoolsImgShown) return;
     devtoolsImgShown = true;
     var overlay = document.createElement('div');
-    overlay.id = 'devtoolsImageOverlay';
-    overlay.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(5,3,15,0.92);display:flex;align-items:center;justify-content:center;padding:20px;cursor:pointer;';
+    overlay.id = 'securityImageOverlay';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(5,3,15,0.96);display:flex;align-items:center;justify-content:center;padding:20px;cursor:pointer;';
     var img = document.createElement('img');
     img.src = 'https://files.catbox.moe/oolabz.jfif';
     img.alt = '';
-    img.style.cssText = 'max-width:90vw;max-height:90vh;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,0.8);';
+    img.style.cssText = 'max-width:92vw;max-height:92vh;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,0.85);';
+    var hint = document.createElement('div');
+    hint.textContent = 'Screenshot blocked — protected content';
+    hint.style.cssText = 'position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#d8a3ff;font:600 12px Inter,sans-serif;background:rgba(0,0,0,0.6);padding:8px 16px;border-radius:999px;border:1px solid rgba(216,163,255,0.4);';
     overlay.appendChild(img);
+    overlay.appendChild(hint);
     overlay.addEventListener('click', function(){
       overlay.remove();
       devtoolsImgShown = false;
@@ -1848,44 +1844,150 @@
     document.body.appendChild(overlay);
   }
 
-  // Detect F12 key
+  function blurPage(){
+    document.body.classList.add('screenshot-guard');
+    setTimeout(function(){
+      document.body.classList.remove('screenshot-guard');
+    }, 400);
+  }
+
+  function triggerProtection(){
+    blurPage();
+    showSecurityImage();
+  }
+
+  // ---- 1) PrintScreen key (Windows) ----
   document.addEventListener('keydown', function(e){
+    if(e.key === 'PrintScreen' || e.keyCode === 44){
+      e.preventDefault();
+      triggerProtection();
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText('Screenshot blocked — protected content');
+        }
+      }catch(err){}
+      return false;
+    }
+    // F12 / DevTools
     if(e.key === 'F12' || e.keyCode === 123){
       e.preventDefault();
-      showDevtoolsImage();
+      triggerProtection();
+      return false;
     }
-    // Ctrl+Shift+I / Ctrl+Shift+J / Ctrl+Shift+C
     if(e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C' || e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)){
       e.preventDefault();
-      showDevtoolsImage();
+      triggerProtection();
+      return false;
     }
+    // Ctrl+P (print) — also can be used to save page
+    if(e.ctrlKey && (e.key === 'p' || e.key === 'P' || e.keyCode === 80)){
+      e.preventDefault();
+      triggerProtection();
+      return false;
+    }
+    // Ctrl+S (save page)
+    if(e.ctrlKey && (e.key === 's' || e.key === 'S' || e.keyCode === 83)){
+      e.preventDefault();
+      triggerProtection();
+      return false;
+    }
+    // Win + Shift + S (Snipping Tool)
+    if(e.metaKey && e.shiftKey && (e.key === 'S' || e.key === 's' || e.keyCode === 83)){
+      e.preventDefault();
+      triggerProtection();
+      return false;
+    }
+    // Cmd + Shift + 3 / 4 (macOS screenshot)
+    if(e.metaKey && e.shiftKey && (e.key === '3' || e.key === '4' || e.keyCode === 51 || e.keyCode === 52)){
+      e.preventDefault();
+      triggerProtection();
+      return false;
+    }
+  }, true);
+
+  // ---- 2) keyup PrintScreen (some browsers fire only keyup) ----
+  document.addEventListener('keyup', function(e){
+    if(e.key === 'PrintScreen' || e.keyCode === 44){
+      triggerProtection();
+    }
+  }, true);
+
+  // ---- 3) Detect screenshot via clipboard copy event (Snipping Tool copies to clipboard) ----
+  document.addEventListener('copy', function(e){
+    // If copy is triggered by a screenshot tool, the selection may be empty
+    // Show protection overlay
+    triggerProtection();
   });
 
-  // Detect DevTools open via window size difference
-  var threshold = 160;
-  var check = function(){
-    var widthDiff = window.outerWidth - window.innerWidth;
-    var heightDiff = window.outerHeight - window.innerHeight;
-    if(widthDiff > threshold || heightDiff > threshold){
-      showDevtoolsImage();
+  // ---- 4) Window blur/focus: Snipping tool takes focus ----
+  var lastBlur = 0;
+  window.addEventListener('blur', function(){
+    lastBlur = Date.now();
+  });
+  window.addEventListener('focus', function(){
+    if(lastBlur && Date.now() - lastBlur < 2000){
+      // page lost focus recently -> likely screenshot tool
+      triggerProtection();
     }
-  };
-  setInterval(check, 800);
+    lastBlur = 0;
+  });
 
-  // Also detect via debugger timing
-  var element = new Image();
-  Object.defineProperty(element, 'id', {
-    get: function(){
-      showDevtoolsImage();
+  // ---- 5) Detect paste of an image (user pastes a screenshot) ----
+  document.addEventListener('paste', function(e){
+    if(e.clipboardData && e.clipboardData.items){
+      for(var i = 0; i < e.clipboardData.items.length; i++){
+        if(e.clipboardData.items[i].type.indexOf('image') !== -1){
+          e.preventDefault();
+          triggerProtection();
+          return false;
+        }
+      }
     }
+  }, true);
+
+  // ---- 6) DevTools open detection via window size ----
+  var threshold = 160;
+  setInterval(function(){
+    var wDiff = window.outerWidth - window.innerWidth;
+    var hDiff = window.outerHeight - window.innerHeight;
+    if(wDiff > threshold || hDiff > threshold){
+      triggerProtection();
+    }
+  }, 800);
+
+  // ---- 7) Debugger timing detection (devtools open) ----
+  var probe = new Image();
+  Object.defineProperty(probe, 'id', {
+    get: function(){ triggerProtection(); }
   });
   setInterval(function(){
-    console.log(element);
-    console.clear();
+    try{ console.log(probe); console.clear(); }catch(e){}
   }, 1500);
+
+  // ---- 8) Block right-click / context menu (extra security) ----
+  document.addEventListener('contextmenu', function(e){
+    e.preventDefault();
+    triggerProtection();
+    return false;
+  });
+
+  // ---- 9) Block drag of images ----
+  document.addEventListener('dragstart', function(e){
+    if(e.target && e.target.tagName === 'IMG'){
+      e.preventDefault();
+    }
+  });
+
+  // ---- 10) CSS-based screenshot deterrent: hide content on print ----
+  var printStyle = document.createElement('style');
+  printStyle.textContent = '@media print { body * { display: none !important; } body::after { content: "Screenshot blocked — protected content"; display:block !important; color:#b06bff; font: 700 24px Inter,sans-serif; text-align:center; padding-top:40vh; } }';
+  document.head.appendChild(printStyle);
+
+  // ---- 11) Continuous blur when window not focused (screenshot tools steal focus) ----
+  // Disabled continuous blur because it hurts UX. We rely on blur/focus detection instead.
+
 })();
 </script>
-<!-- ============ /F12 / DevTools image reveal ============ -->
-
+<!-- ============ /Screenshot / DevTools security + image reveal ============ -->
 </body>
 </html>
